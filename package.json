@@ -1,0 +1,63 @@
+{
+  "name": "@fuiste/iterate",
+  "version": "0.1.0",
+  "description": "Local-first issue tracker for long-horizon agent workflows.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fuiste",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuiste/iterate.git"
+  },
+  "homepage": "https://github.com/fuiste/iterate",
+  "bugs": {
+    "url": "https://github.com/fuiste/iterate/issues"
+  },
+  "packageManager": "bun@1.3.10",
+  "engines": {
+    "bun": ">=1.3.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "agents",
+    "workflow",
+    "task-board",
+    "effect",
+    "bun",
+    "cursor",
+    "issue-tracker"
+  ],
+  "bin": {
+    "iterate": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf ./dist && bun build ./src/cli.ts ./src/index.ts --outdir ./dist --target bun && bunx tsc --project ./tsconfig.build.json",
+    "check": "bunx tsc --noEmit",
+    "dev": "bun run ./src/cli.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch"
+  },
+  "dependencies": {
+    "effect": "^3.14.16"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.2",
+    "typescript": "^5.9.2"
+  }
+}
